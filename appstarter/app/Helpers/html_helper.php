@@ -24,7 +24,7 @@ function generate_form_field(string $id, array $configuration, int|string|array|
     $input_type = $configuration['type'] ?? 'text';
     $label      = isset($configuration['label_key'])
         ? lang($configuration['label_key'])
-        : (strip_tags($configuration['label']) ?? '???');
+        : (isset($configuration['label']) ? strip_tags($configuration['label']) : '???');
 
     // Common HTML5 boolean attributes
     $boolean_attrs = '';
