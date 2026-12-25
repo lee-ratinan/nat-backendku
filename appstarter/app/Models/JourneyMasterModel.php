@@ -160,6 +160,16 @@ class JourneyMasterModel extends Model
     }
 
     /**
+     * Join entry and exit ports, needed by applyFilter() when searching by port name
+     * @return void
+     */
+    private function joinPorts(): void
+    {
+        $this->join('journey_port AS entry_port', 'journey_master.entry_port_id = entry_port.id', 'left outer')
+            ->join('journey_port AS exit_port', 'journey_master.exit_port_id = exit_port.id', 'left outer');
+    }
+
+    /**
      * @param string $search_value
      * @param string $country_code
      * @param string $year
@@ -209,6 +219,7 @@ class JourneyMasterModel extends Model
         $record_total    = $this->countAllResults();
         $record_filtered = $record_total;
         if (!empty($search_value) || !empty($country_code) || !empty($year) || !empty($journey_status)) {
+            $this->joinPorts();
             $this->applyFilter($search_value, $country_code, $year, $journey_status);
             $record_filtered = $this->countAllResults();
             $this->applyFilter($search_value, $country_code, $year, $journey_status);
@@ -224,9 +235,8 @@ class JourneyMasterModel extends Model
         } else {
             $this->orderBy($order_column, $order_direction);
         }
+        $this->joinPorts();
         $raw_result = $this->select('journey_master.*, entry_port.port_name AS entry_port_name, exit_port.port_name AS exit_port_name')
-            ->join('journey_port AS entry_port', 'journey_master.entry_port_id = entry_port.id', 'left outer')
-            ->join('journey_port AS exit_port', 'journey_master.exit_port_id = exit_port.id', 'left outer')
             ->limit($length, $start)->findAll();
         $result     = [];
         $countries  = lang('ListCountries.countries');
