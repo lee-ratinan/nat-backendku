@@ -151,11 +151,19 @@
                                     '/office/journey/accommodation/statistics'     => '<i class="fa-solid fa-chart-line fa-fw"></i> Statistics',
                                     '/office/journey/attraction'                   => 'Attraction',
                                     '/office/journey/attraction/statistics'        => '<i class="fa-solid fa-chart-line fa-fw"></i> Statistics',
-                                    '/office/journey/bucket-list'                  => 'Bucket List',
-                                    '/office/journey/bucket-list/statistics'       => '<i class="fa-solid fa-chart-bar fa-fw"></i> Statistics',
+//                                    '/office/journey/bucket-list'                  => 'Bucket List (Old)',
+//                                    '/office/journey/bucket-list/statistics'       => '<i class="fa-solid fa-chart-bar fa-fw"></i> Statistics',
                                     '/office/journey/holiday'                      => 'Holiday',
                                     '/office/journey/map'                          => 'Map',
                                     '/office/journey/trip/finance'                 => 'Finance',
+                                ]
+                            ],
+                            [
+                                'id'    => 'vacation',
+                                'group' => '<i class="fa-solid fa-umbrella-beach fa-fw"></i> Vacation',
+                                'items' => [
+                                    '/office/trip/master'      => 'Vacation',
+                                    '/office/trip/bucket-list' => 'Bucket List',
                                 ]
                             ],
                             [

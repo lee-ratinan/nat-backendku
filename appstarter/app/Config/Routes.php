@@ -252,6 +252,26 @@ $routes->group('{locale}/office', ['filter' => 'auth'], static function ($routes
     $routes->get('journey/holiday/create', 'Journey::holidayEdit/new');
     $routes->get('journey/holiday/edit/(:any)', 'Journey::holidayEdit/$1');
     $routes->post('journey/holiday/edit', 'Journey::holidaySave');
+    // trip_master table
+    $routes->get('trip/master', 'Trip::master');
+    $routes->post('trip/master', 'Trip::masterList');
+    $routes->get('trip/master/create', 'Trip::masterEdit/new');
+    $routes->get('trip/master/edit/(:num)', 'Trip::masterEdit/$1');
+    $routes->post('trip/master/edit', 'Trip::masterSave');
+    // trip_link table
+    $routes->get('trip/link/create/(:num)', 'Trip::linkEdit/new/$1');
+    $routes->get('trip/link/edit/(:num)', 'Trip::linkEdit/$1');
+    $routes->post('trip/link/edit', 'Trip::linkSave');
+    // trip_bucket_list table
+    $routes->get('trip/bucket-list', 'Trip::bucketList');
+    $routes->post('trip/bucket-list', 'Trip::bucketListRetrieve');
+    $routes->get('trip/bucket-list/create', 'Trip::bucketListEdit/new');
+    $routes->get('trip/bucket-list/edit/(:num)', 'Trip::bucketListEdit/$1');
+    $routes->post('trip/bucket-list/edit', 'Trip::bucketListSave');
+    // trip_bucket_list_log table
+    $routes->get('trip/bucket-list/log/create/(:num)', 'Trip::bucketListLogEdit/new/$1');
+    $routes->get('trip/bucket-list/log/edit/(:num)', 'Trip::bucketListLogEdit/$1');
+    $routes->post('trip/bucket-list/log/edit', 'Trip::bucketListLogSave');
     // Summary, export, statistics, etc
     $routes->get('journey/map', 'Journey::map');
     $routes->get('journey/export', 'Journey::export');

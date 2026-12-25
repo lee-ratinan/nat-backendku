@@ -1755,6 +1755,7 @@ class Journey extends BaseController
      ************************************************************************/
 
     /**
+     * @deprecated
      * @return string
      */
     public function bucketList(): string
@@ -1774,6 +1775,7 @@ class Journey extends BaseController
     }
 
     /**
+     * @deprecated
      * @return ResponseInterface
      */
     public function bucketListRetrieve(): ResponseInterface
@@ -1807,6 +1809,7 @@ class Journey extends BaseController
     }
 
     /**
+     * @deprecated
      * @param string $bucket_list_id
      * @return string
      */
@@ -1841,6 +1844,7 @@ class Journey extends BaseController
     }
 
     /**
+     * @deprecated
      * @return ResponseInterface
      * @throws ReflectionException
      */
@@ -1899,6 +1903,7 @@ class Journey extends BaseController
     }
 
     /**
+     * @deprecated
      * @return string
      */
     public function bucketListStatistics(): string
