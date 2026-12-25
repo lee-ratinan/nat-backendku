@@ -12,6 +12,8 @@ use App\Models\JourneyOperatorModel;
 use App\Models\JourneyPortModel;
 use App\Models\JourneyTransportModel;
 use App\Models\LogActivityModel;
+use App\Models\TripLinkModel;
+use App\Models\TripMasterModel;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -1999,8 +2001,19 @@ class Journey extends BaseController
             ->orderBy('departure_date_time', 'asc')->findAll();
         $accom_raw          = $journey_accom->orderBy('check_in_date', 'asc')->findAll();
         $attraction_raw     = $journey_attraction->orderBy('attraction_date', 'asc')->findAll();
+        // Trip codes are not stored in the same case in journey_master and trip_master
+        $trip_links         = [];
+        $trips              = [];
+        foreach ((new TripLinkModel())->orderBy('link_type')->orderBy('page_title')->findAll() as $row) {
+            $trip_links[$row['trip_id']][] = $row;
+        }
+        foreach ((new TripMasterModel())->findAll() as $row) {
+            $row['links']                         = $trip_links[$row['id']] ?? [];
+            $trips[strtoupper($row['trip_code'])] = $row;
+        }
         foreach ($journey_raw as $row) {
             $journey_data[$row['id']]['master'] = $row;
+            $journey_data[$row['id']]['trip']   = $trips[strtoupper($row['trip_code'] ?? '')] ?? [];
         }
         foreach ($transport_raw as $row) {
             $journey_data[$row['journey_id']]['transport'][] = $row;
@@ -2016,8 +2029,9 @@ class Journey extends BaseController
             }
         }
         $data = [
-            'journey'   => $journey_data,
-            'countries' => lang('ListCountries.countries')
+            'journey'    => $journey_data,
+            'link_types' => (new TripLinkModel())->getLinkTypes(),
+            'countries'  => lang('ListCountries.countries')
         ];
         return view('journey_export', $data);
     }
